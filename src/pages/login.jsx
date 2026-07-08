@@ -1,75 +1,113 @@
-import "./login.css";
-import React, { useState } from "react";
-import { Zap } from "lucide-react";
+import { useState } from "react";
+import { supabase } from "../lib/supabase";
 import { useNavigate } from "react-router-dom";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { LogIn, UserPlus } from "lucide-react";
 
-const Login = () => {
+export default function Login() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  const handleLogin = async () => {
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
 
-    console.log("Login clicked");
-    console.log(email, password);
-
-    if (
-      email === "admin@gmail.com" &&
-      password === "admin123"
-    ) {
-      console.log("Credentials correct");
-
-      localStorage.setItem("isLoggedIn", "true");
-
-      navigate("/app");
-    } else {
-      console.log("Credentials wrong");
-
-      alert("Invalid Credentials");
+    if (error) {
+      toast.error(error.message);
+      return;
     }
+
+    const { data } = await supabase.auth.getSession();
+    console.log("SESSION:", data.session);
+
+    navigate("/dashboard");
+  };
+  const handleForgotPassword = async () => {
+
+    if (!email) {
+      toast.warning("Enter your email");
+      return;
+    }
+
+    const { data, error } =
+      await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+        {
+          redirectTo: `${window.location.origin}/reset-password`,
+        }
+      );
+
+    console.log(data);
+    console.log(error);
+
+    if (error) {
+      console.log(error);
+      toast.error(error.message);
+      return;
+    }
+
+    toast.success("Password reset email sent.");
   };
 
+
   return (
-    <div className="login-page">
-      <div className="login-card">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-white to-slate-200">
+      <div className="bg-white shadow-xl rounded-xl p-10 w-[450px]">
+        <h1 className="text-3xl font-bold text-center">
+          Vision AI
+        </h1>
 
-        <div className="login-logo">
-          <div className="logo-icon">
-            <Zap size={24} fill="currentColor" />
-          </div>
+        <p className="text-center text-muted-foreground mb-6">
+          Login to interact with AI.
+        </p>
 
-          <h1>Workspace</h1>
-          <p>AI Copilot</p>
-        </div>
+        <Input
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="mt-4"
+        />
 
-        <h2>Welcome to the interface!</h2>
+        <Input
+          placeholder="Password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="mt-3"
+        />
+        <div className="flex justify-end mb-4">
 
-        <form onSubmit={handleLogin}>
-
-          <input
-            type="email"
-            placeholder="Email Address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-
-          <button type="submit">
-            Login
+          <button
+            onClick={handleForgotPassword}
+            className="text-sm text-primary hover:underline"
+          >
+            Forgot Password?
           </button>
-        </form>
 
+        </div>
+        <Button
+          onClick={handleLogin}
+          className="w-full mt-4"
+        >
+          <LogIn className="w-4 h-4 mr-2" />
+          Login
+        </Button>
+        <p className="text-center text-sm mt-4">
+          Don't have an account?{" "}
+          <span
+            onClick={() => navigate("/signup")}
+            className="text-primary cursor-pointer hover:underline font-medium"
+          >
+            Create Account
+          </span>
+        </p>
       </div>
     </div>
   );
-};
-
-export default Login;
+}

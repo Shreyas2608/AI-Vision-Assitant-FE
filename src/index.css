@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    
+    /* Reusable UI sidebar variables */
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    
+    /* Chart and Radix variables */
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* --- Stitch Custom Theme Colors --- */
+    --color-tertiary-fixed-dim: #ffb783;
+    --color-on-surface: var(--on-surface);
+    --color-inverse-surface: #2e3132;
+    --color-on-primary-fixed: #07006c;
+    --color-primary-fixed-dim: #c0c1ff;
+    --color-on-tertiary-container: #fffbff;
+    --color-on-secondary-container: #596373;
+    --color-secondary-container: var(--secondary-container);
+    --color-outline-variant: var(--outline-variant);
+    --color-surface-dim: #d9dadb;
+    --color-surface-container-lowest: var(--surface-container-lowest);
+    --color-tertiary-container: #b55d00;
+    --color-on-secondary: #ffffff;
+    --color-on-primary-container: #fffbff;
+    --color-surface-container-high: var(--surface-container-high);
+    --color-on-secondary-fixed: #121c2a;
+    --color-surface-container-highest: var(--surface-container-highest);
+    --color-on-error: #ffffff;
+    --color-inverse-primary: #c0c1ff;
+    --color-on-primary: #ffffff;
+    --color-on-surface-variant: var(--on-surface-variant);
+    --color-on-secondary-fixed-variant: #3d4756;
+    --color-secondary-fixed-dim: #bdc7d9;
+    --color-error: #ba1a1a;
+    --color-secondary: #555f6f;
+    --color-surface-bright: var(--surface-bright);
+    --color-on-error-container: #93000a;
+    --color-on-tertiary-fixed: #301400;
+    --color-secondary-fixed: #d9e3f6;
+    --color-tertiary-fixed: #ffdcc5;
+    --color-surface-container-low: var(--surface-container-low);
+    --color-surface: var(--surface);
+    --color-on-tertiary-fixed-variant: #703700;
+    --color-surface-tint: #494bd6;
+    --color-primary-container: #6063ee;
+    --color-tertiary: #904900;
+    --color-on-background: var(--on-surface);
+    --color-error-container: #ffdad6;
+    --color-surface-variant: #e1e3e4;
+    --color-surface-container: var(--surface-container);
+    --color-primary-fixed: #e1e0ff;
+    --color-on-primary-fixed-variant: #2f2ebe;
+    --color-outline: var(--outline);
+    --color-inverse-on-surface: #f0f1f2;
+    --color-on-tertiary: #ffffff;
+
+    /* --- Stitch Custom Spacing --- */
+    --spacing-xl: 32px;
+    --spacing-gutter: 24px;
+    --spacing-base: 4px;
+    --spacing-2xl: 48px;
+    --spacing-lg: 24px;
+    --spacing-md: 16px;
+    --spacing-margin-desktop: 32px;
+    --spacing-sm: 8px;
+    --spacing-xs: 4px;
+    --spacing-margin-mobile: 16px;
+    --spacing-container-max: 1440px;
+}
+
+:root {
+    --background: #f8f9fa;
+    --foreground: #191c1d;
+    --card: #ffffff;
+    --card-foreground: #191c1d;
+    --popover: #ffffff;
+    --popover-foreground: #191c1d;
+    --primary: #4648d4;
+    --primary-foreground: #ffffff;
+    --secondary: #555f6f;
+    --secondary-foreground: #ffffff;
+    --muted: #f3f4f5;
+    --muted-foreground: #464554;
+    --accent: #edeeef;
+    --accent-foreground: #191c1d;
+    --destructive: #ba1a1a;
+    --destructive-foreground: #ffffff;
+    --border: #c7c4d7;
+    --input: #c7c4d7;
+    --ring: #4648d4;
+    --radius: 0.75rem;
+
+    /* Custom Stitch semantic variables */
+    --on-surface: #191c1d;
+    --on-surface-variant: #464554;
+    --outline: #767586;
+    --outline-variant: #c7c4d7;
+    --surface: #f8f9fa;
+    --surface-bright: #f8f9fa;
+    --surface-container-lowest: #ffffff;
+    --surface-container-low: #f3f4f5;
+    --surface-container: #edeeef;
+    --surface-container-high: #e7e8e9;
+    --surface-container-highest: #e1e3e4;
+    --secondary-container: #d6e0f3;
+}
+
+.dark {
+    --background: #121212;
+    --foreground: #e1e3e4;
+    --card: #1e1e1e;
+    --card-foreground: #e1e3e4;
+    --popover: #1e1e1e;
+    --popover-foreground: #e1e3e4;
+    --primary: #c0c1ff;
+    --primary-foreground: #07006c;
+    --secondary: #bdc7d9;
+    --secondary-foreground: #121c2a;
+    --muted: #2e3132;
+    --muted-foreground: #c7c4d7;
+    --accent: #2e3132;
+    --accent-foreground: #e1e3e4;
+    --destructive: #ffdad6;
+    --destructive-foreground: #ba1a1a;
+    --border: #464554;
+    --input: #464554;
+    --ring: #c0c1ff;
+
+    /* Custom Stitch semantic variables in Dark Mode */
+    --on-surface: #e1e3e4;
+    --on-surface-variant: #c7c4d7;
+    --outline: #8f8e9e;
+    --outline-variant: #464554;
+    --surface: #121212;
+    --surface-bright: #1b1c1e;
+    --surface-container-lowest: #0e0f10;
+    --surface-container-low: #1d1e20;
+    --surface-container: #262729;
+    --surface-container-high: #2f3033;
+    --surface-container-highest: #3a3b3e;
+    --secondary-container: #3d4756;
+}
+
+@utility text-headline-sm {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+@utility text-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+}
+@utility text-label-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+@utility text-headline-lg-mobile {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+@utility text-body-sm {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+@utility text-display-lg {
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+@utility text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+@utility text-body-md {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+@utility text-headline-lg {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility text-headline-md {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+@utility font-headline-sm { font-family: 'Inter', sans-serif; }
+@utility font-body-lg { font-family: 'Inter', sans-serif; }
+@utility font-label-md { font-family: 'Inter', sans-serif; }
+@utility font-headline-lg-mobile { font-family: 'Inter', sans-serif; }
+@utility font-body-sm { font-family: 'Inter', sans-serif; }
+@utility font-display-lg { font-family: 'Inter', sans-serif; }
+@utility font-label-sm { font-family: 'Inter', sans-serif; }
+@utility font-body-md { font-family: 'Inter', sans-serif; }
+@utility font-headline-lg { font-family: 'Inter', sans-serif; }
+@utility font-headline-md { font-family: 'Inter', sans-serif; }
+
+/* Custom webkit scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 10px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #3a3b3e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    }
+  html {
+    @apply font-sans;
+    }
+}
